@@ -1,3 +1,5 @@
+DGP1.eyJ2IjoxLCJyIjoiMjMyMDQ5IiwibiI6IkdsZW5uIEZlcm5hbmRvIiwicyI6MTc5NzIyNzU4NjgyOCwiYSI6eyJhMSI6IjI3MywzODAiLCJhMiI6IjcwMjIzLjU1IiwiYTMiOiIxNyIsImE0IjoiMzQiLCJhNSI6Ik1INDQwNi0zLCBNSDcxMDAtMywgTUg1MDI3LTEsIE1IMzkxOS0xIiwiYTYiOiI3MDIyMy41NSIsImE3IjoiMTQifSwidCI6eyJhMSI6Wzg5MjA3OTcsOTgwMzIxNF0sImEyIjpbODk0Mzc4Nyw5ODU3MjkxXSwiYTMiOls4OTY0NTc5LDk4MjAwMzZdLCJhNSI6Wzg5ODY2NDYsODk4ODk1N10sImE2IjpbODk5OTg4Myw5ODQwNDAwXSwiYTciOls5MDA0NDMxLDkwMTAzNTddLCJhNCI6Wzk4MjQ0NjIsOTgyNDYzN119LCJjciI6MzY2OTcyNSwiZyI6MTAzNzQ2MjZ9.1t70831
+
 # Night Handover Console
 
 Streaming multi-worker telecom KPI pipeline (**Rust + Axum**) and real-time operations console (**React + TypeScript + Material UI + MUI X Charts**). Opens directly into the core handover console (no landing page, no login page), with **zero hardcoded dataset paths or fixed timestamps** — all `.csv` inputs (`kpi_5min.csv`, `cells.csv`, `maintenance.csv`, and `kpi_late.csv`) are uploaded at runtime.
@@ -23,25 +25,31 @@ Streaming multi-worker telecom KPI pipeline (**Rust + Axum**) and real-time oper
 ## Running Locally
 
 ### 1. Start the Rust Backend
+
 ```bash
 cd backend
 cargo run --release -- --bind 127.0.0.1:8080 --workers 4
 ```
-*(Optional CLI-only mode for offline verification against a local folder: `cargo run --release -- --cli-only --data-dir /path/to/csvs`)*
+
+_(Optional CLI-only mode for offline verification against a local folder: `cargo run --release -- --cli-only --data-dir /path/to/csvs`)_
 
 ### 2. Start the React Frontend
+
 ```bash
 cd frontend
 npm run dev
 ```
+
 Open `http://localhost:5173`, upload `kpi_5min.csv`, `cells.csv`, and `maintenance.csv`, and click **Stream & Analyze Uploaded CSVs**.
 
 ### 3. Section 14 Change Request (`kpi_late.csv` + 3-Interval Rule)
+
 1. Upload `kpi_late.csv` in the console (or via `POST /api/upload/kpi_late`).
 2. Set `New min_down_intervals` to `3` and click **Apply Late Rows (A6/A7)** (`POST /api/apply-late`).
 3. Review all 4 scenarios (`Baseline`, `Late rows only`, `Rule only`, `Change Request`) and click **Download Receipt** (`GET /api/receipt`).
 
 ## Verification
+
 ```bash
 cd backend && cargo test
 cd frontend && npm run build
